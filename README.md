@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Little Lemon Database Engineering Capstone
 
 ## Project contents
@@ -35,3 +36,26 @@ In another terminal, run `python python/booking_client.py add 99 1 2099-12-10 4`
 
 ## Verification and limitations
 Python syntax compilation, command-line help and dataset analytics were executed successfully. MySQL server, Workbench and Tableau Desktop were unavailable in the build environment. Integration assertions and SQL outputs are expected results, not recorded passes. No fabricated screenshots are included. The native .mwb and .twbx files must still be created in the respective applications. For Workbench: Database > Reverse Engineer > LittleLemonDB, arrange EER diagram, File > Save Model As `LittleLemonDB.mwb`, export diagram PNG. For Tableau follow the included guide. Capture real SQL results, Python watcher, and Tableau connection/dashboard screenshots before submission. The assignment does not specify ManageBooking parameters, so the original two-argument availability signature is retained and transactional insertion is provided separately; compare with the course exercise.
+=======
+# Little Lemon Booking System
+
+## Contents
+- `sql/LittleLemonDB.sql`: schema, sample data and stored procedures (MySQL 8)
+- `python/booking_client.py`: Python client that calls the procedures
+- `images/ER_diagram.png`: entity relationship diagram
+- `data/LittleLemon_data.xlsx`: data source for the Tableau analysis
+
+## Setup
+    mysql -u root -p < sql/LittleLemonDB.sql
+    pip install -r python/requirements.txt
+    python python/booking_client.py
+
+## Stored procedures
+| Call | Purpose |
+|---|---|
+| `GetMaxQuantity()` | Largest quantity in any order |
+| `ManageBooking(date, table)` | Shows whether a table is booked |
+| `AddBooking(booking_id, customer_id, date, table)` | Adds a booking if ID and table are free |
+| `UpdateBooking(booking_id, date)` | Moves a booking to another date |
+| `CancelBooking(booking_id)` | Deletes a booking |
+>>>>>>> a12a955fbb05ade8dda977c475a0ec7043b66501

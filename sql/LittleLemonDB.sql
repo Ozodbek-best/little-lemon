@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 -- WARNING: running this setup resets the demonstration database.
+=======
+>>>>>>> a12a955fbb05ade8dda977c475a0ec7043b66501
 DROP DATABASE IF EXISTS LittleLemonDB;
 CREATE DATABASE LittleLemonDB;
 USE LittleLemonDB;
@@ -30,7 +33,11 @@ CREATE TABLE Menus (
 CREATE TABLE Bookings (
   BookingID INT AUTO_INCREMENT PRIMARY KEY,
   BookingDate DATE NOT NULL,
+<<<<<<< HEAD
   TableNumber INT NOT NULL CHECK (TableNumber > 0),
+=======
+  TableNumber INT NOT NULL,
+>>>>>>> a12a955fbb05ade8dda977c475a0ec7043b66501
   CustomerID INT NOT NULL,
   StaffID INT,
   UNIQUE KEY uq_date_table (BookingDate, TableNumber),
@@ -76,6 +83,7 @@ INSERT INTO Orders (OrderDate, CustomerID, BookingID, MenuID, Quantity, TotalCos
 INSERT INTO OrderDeliveryStatus (OrderID, DeliveryDate, Status) VALUES
  (1,'2022-10-10','Delivered'), (2,'2022-11-12','Delivered'), (3,NULL,'Pending');
 
+<<<<<<< HEAD
 CREATE TABLE BookingAudit (
   AuditID BIGINT AUTO_INCREMENT PRIMARY KEY,
   BookingID INT NOT NULL,
@@ -98,6 +106,9 @@ BEGIN
   INSERT INTO BookingAudit(BookingID,ActionType,OldDate) VALUES(OLD.BookingID,'DELETE',OLD.BookingDate);
 END //
 
+=======
+DELIMITER //
+>>>>>>> a12a955fbb05ade8dda977c475a0ec7043b66501
 
 CREATE PROCEDURE GetMaxQuantity()
 BEGIN
@@ -115,6 +126,7 @@ END //
 
 CREATE PROCEDURE AddBooking(IN p_id INT, IN p_customer INT, IN p_date DATE, IN p_table INT)
 BEGIN
+<<<<<<< HEAD
   DECLARE EXIT HANDLER FOR 1062
     SELECT 'Booking ID or table already booked' AS Confirmation;
   IF p_id IS NULL OR p_id <= 0 OR p_date IS NULL OR p_table IS NULL OR p_table <= 0 THEN
@@ -122,6 +134,9 @@ BEGIN
   ELSEIF NOT EXISTS (SELECT 1 FROM Customers WHERE CustomerID = p_customer) THEN
     SELECT 'Customer not found' AS Confirmation;
   ELSEIF EXISTS (SELECT 1 FROM Bookings WHERE BookingID = p_id) THEN
+=======
+  IF EXISTS (SELECT 1 FROM Bookings WHERE BookingID = p_id) THEN
+>>>>>>> a12a955fbb05ade8dda977c475a0ec7043b66501
     SELECT CONCAT('Booking ', p_id, ' already exists') AS Confirmation;
   ELSEIF EXISTS (SELECT 1 FROM Bookings WHERE BookingDate = p_date AND TableNumber = p_table) THEN
     SELECT CONCAT('Table ', p_table, ' is already booked - booking not added') AS Confirmation;
@@ -134,11 +149,15 @@ END //
 
 CREATE PROCEDURE UpdateBooking(IN p_id INT, IN p_date DATE)
 BEGIN
+<<<<<<< HEAD
   DECLARE EXIT HANDLER FOR 1062
     SELECT 'Table is already booked on that date' AS Confirmation;
   IF p_date IS NULL THEN
     SELECT 'Invalid booking date' AS Confirmation;
   ELSEIF NOT EXISTS (SELECT 1 FROM Bookings WHERE BookingID = p_id) THEN
+=======
+  IF NOT EXISTS (SELECT 1 FROM Bookings WHERE BookingID = p_id) THEN
+>>>>>>> a12a955fbb05ade8dda977c475a0ec7043b66501
     SELECT CONCAT('Booking ', p_id, ' not found') AS Confirmation;
   ELSEIF EXISTS (SELECT 1 FROM Bookings b JOIN Bookings cur ON cur.BookingID = p_id
                  WHERE b.BookingDate = p_date AND b.TableNumber = cur.TableNumber
@@ -160,6 +179,7 @@ BEGIN
   END IF;
 END //
 
+<<<<<<< HEAD
 -- Atomic booking operation: the unique index prevents concurrent double booking.
 CREATE PROCEDURE AddValidBooking(IN p_date DATE, IN p_table INT, IN p_customer INT)
 main: BEGIN
@@ -182,4 +202,6 @@ main: BEGIN
   COMMIT;
   SELECT CONCAT('Table ',p_table,' booked successfully') AS `Booking status`;
 END //
+=======
+>>>>>>> a12a955fbb05ade8dda977c475a0ec7043b66501
 DELIMITER ;

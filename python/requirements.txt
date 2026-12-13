@@ -1,4 +1,7 @@
 mysql-connector-python
+<<<<<<< HEAD
 pandas
 openpyxl
 matplotlib
+=======
+>>>>>>> a12a955fbb05ade8dda977c475a0ec7043b66501
